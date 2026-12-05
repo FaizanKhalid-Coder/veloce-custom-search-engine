@@ -1,4 +1,4 @@
-# Custom Search Engine & Autocomplete Indexer
+# Veloce Search Engine
 
 A Python DSA semester project demonstrating a local document index, prefix
 autocomplete, TF-IDF ranking, and edit-distance spelling suggestions. Core
@@ -24,11 +24,13 @@ To open the styled local web interface instead, run:
 python web_app.py
 ```
 
-Then visit `http://127.0.0.1:8000/` in your browser. The interface provides
+Then visit `http://127.0.0.1:8000/` in your browser. The responsive Veloce
+interface adapts to phones, tablets, and desktops, and provides
 live autocomplete and spelling suggestions, TF-IDF results, document snippets,
-and index statistics. Select **Open full document** on a result to read a TXT
-file or open its PDF, then use **Back to search** to return without losing the
-results. The server listens on localhost only.
+index statistics, and a light/dark appearance toggle. Select **Open full
+document** on a result to read a TXT file or open its PDF, then use **Back to
+search** to return without losing the results. The server listens on localhost
+only.
 
 The program indexes `.txt` and `.pdf` files in `data/` at startup. It extracts
 embedded PDF text first, then uses OCR on pages without selectable text.
@@ -61,7 +63,7 @@ print(engine.autocomplete("comp"))
 | `src/search_engine.py` | Text parser, linked list, inverted index, trie, max-heap, Levenshtein spellchecker, merge sort, TXT/PDF loading, scoring, and suggestions. |
 | `main.py` | Interactive terminal interface with live suggestions and elapsed-time display. |
 | `web_app.py` | Local-only HTTP server exposing the search engine to the web interface. |
-| `templates/index.html` | Responsive MT TECH SEARCH ENGINE user interface. |
+| `templates/index.html` | Responsive Veloce Search Engine user interface. |
 | `generate_sample_data.py` | Creates the original long-form sample guides in TXT and PDF formats. |
 | `data/` | Twenty 300+ line TXT guides and their twenty PDF versions. |
 

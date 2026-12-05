@@ -107,7 +107,7 @@ def main():
                 len(engine.documents), engine.trie.word_count
             )
         )
-        print("MT TECH SEARCH ENGINE is running at http://{}:{}/".format(host, port))
+        print("Veloce Search Engine is running at http://{}:{}/".format(host, port))
         print("Press Ctrl+C to stop.")
         try:
             server.serve_forever()

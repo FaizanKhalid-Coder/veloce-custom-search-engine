@@ -535,14 +535,14 @@ def write_pdf(path, title, lines):
         page.draw_line((48, 808), (547, 808), color=(0.87, 0.89, 0.94), width=0.6)
         page.insert_text(
             (48, 824),
-            "MT TECH SEARCH ENGINE  |  Study Guide  |  Page {}".format(page_number),
+            "VELOCE SEARCH ENGINE  |  Study Guide  |  Page {}".format(page_number),
             fontsize=8,
             fontname="helv",
             color=(0.45, 0.49, 0.58),
         )
     document.set_metadata({
         "title": title,
-        "author": "MT Tech Search Engine",
+        "author": "Veloce Search Engine",
         "subject": "Original technology study notes",
     })
     document.save(path, garbage=4, deflate=True)

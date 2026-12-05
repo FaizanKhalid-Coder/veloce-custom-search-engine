@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fc">
-  <title>MT TECH SEARCH ENGINE</title>
+  <meta name="description" content="Veloce Search Engine — fast, private search across your local TXT and PDF documents.">
+  <title>Veloce Search Engine</title>
   <style>
     :root {
       color-scheme: light;
@@ -23,6 +24,7 @@
     body {
       margin: 0;
       min-height: 100vh;
+      overflow-x: hidden;
       background:
         radial-gradient(ellipse at 7% 9%, rgba(196, 209, 255, .40), transparent 28rem),
         radial-gradient(ellipse at 92% 18%, rgba(215, 205, 255, .30), transparent 25rem),
@@ -35,7 +37,7 @@
     button, input { font: inherit; }
     button { cursor: pointer; }
 
-    .page { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .page { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 
     .topbar {
       height: 88px;
@@ -46,23 +48,25 @@
     }
 
     .brand { display: flex; align-items: center; gap: 12px; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
 
     .brand-mark {
       width: 43px;
       height: 43px;
       display: grid;
       place-items: center;
-      border-radius: 14px;
+      border-radius: 15px;
       color: white;
-      font-size: 15px;
-      font-weight: 850;
-      letter-spacing: -.8px;
-      background: linear-gradient(145deg, #7185ff, #4d56cf);
-      box-shadow: 0 8px 18px rgba(82, 105, 232, .25);
+      font-size: 22px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -2px;
+      background: linear-gradient(145deg, #37c6c0, #5269e8 58%, #7657d8);
+      box-shadow: 0 8px 20px rgba(82, 105, 232, .26);
     }
 
-    .brand-name { font-size: 14px; font-weight: 820; letter-spacing: .075em; }
-    .brand-subtitle { margin-top: 3px; color: var(--muted); font-size: 10px; letter-spacing: .16em; }
+    .brand-name { font-size: 15px; font-weight: 850; letter-spacing: .025em; }
+    .brand-subtitle { margin-top: 3px; color: var(--muted); font-size: 9px; letter-spacing: .18em; }
 
     .local-badge {
       display: flex;
@@ -78,9 +82,28 @@
       letter-spacing: .07em;
     }
 
+    .appearance-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid #e6e9f1;
+      border-radius: 999px;
+      color: #64708a;
+      background: rgba(255, 255, 255, .72);
+      font-size: 11px;
+      font-weight: 720;
+      transition: border-color .18s, color .18s, background .18s;
+    }
+
+    .appearance-button:hover { border-color: #cbd2f7; color: #4e61d0; background: white; }
+    .appearance-button svg { width: 15px; height: 15px; }
+
     .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #35bd8a; box-shadow: 0 0 0 4px #e6f8f1; }
 
-    .hero { padding: 76px 0 38px; text-align: center; }
+    .hero { padding: clamp(54px, 7vw, 82px) 0 38px; text-align: center; }
 
     .eyebrow {
       display: inline-flex;
@@ -123,6 +146,7 @@
     }
 
     .search-area { position: relative; z-index: 3; max-width: 790px; margin: 33px auto 0; text-align: left; }
+    .search-area, .search-box, #query { min-width: 0; }
 
     .search-box {
       display: flex;
@@ -166,6 +190,10 @@
 
     .search-button:hover { filter: brightness(1.04); transform: translateY(-1px); }
     .search-button:active { transform: translateY(0); }
+    button:focus-visible, a:focus-visible, #query:focus-visible {
+      outline: 3px solid rgba(82, 105, 232, .38);
+      outline-offset: 3px;
+    }
 
     .suggestions {
       position: absolute;
@@ -289,6 +317,63 @@
     .footer { padding: 22px 0 30px; border-top: 1px solid #e7eaf1; color: #9aa3b5; text-align: center; font-size: 11px; }
     .footer strong { color: #66718c; font-weight: 750; }
 
+    body[data-theme="dark"] {
+      --ink: #edf1ff;
+      --muted: #a4afc8;
+      --line: #35405a;
+      --surface: rgba(30, 39, 61, .94);
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 7% 9%, rgba(68, 82, 155, .25), transparent 28rem),
+        radial-gradient(ellipse at 92% 18%, rgba(91, 62, 137, .20), transparent 25rem),
+        #111827;
+    }
+
+    body[data-theme="dark"] .topbar { border-color: #2a344b; }
+    body[data-theme="dark"] .local-badge,
+    body[data-theme="dark"] .appearance-button,
+    body[data-theme="dark"] .eyebrow,
+    body[data-theme="dark"] .search-box,
+    body[data-theme="dark"] .suggestions,
+    body[data-theme="dark"] .quick-chip,
+    body[data-theme="dark"] .result-card,
+    body[data-theme="dark"] .reader-toolbar,
+    body[data-theme="dark"] .reader-paper {
+      border-color: #35405a;
+      color: var(--ink);
+      background-color: #1b253b;
+    }
+
+    body[data-theme="dark"] .appearance-button:hover,
+    body[data-theme="dark"] .quick-chip:hover { border-color: #6478ea; background-color: #232f4b; }
+    body[data-theme="dark"] .suggestion-item { color: #e2e8fa; }
+    body[data-theme="dark"] .suggestion-item:hover { background: #27334e; }
+    body[data-theme="dark"] .suggestion-heading,
+    body[data-theme="dark"] .stat-label,
+    body[data-theme="dark"] .results-kicker,
+    body[data-theme="dark"] .result-count,
+    body[data-theme="dark"] .reader-kicker,
+    body[data-theme="dark"] .reader-note { color: #9ca9c4; }
+    body[data-theme="dark"] .stat-value,
+    body[data-theme="dark"] .results-title,
+    body[data-theme="dark"] .reader-title { color: #edf1ff; }
+    body[data-theme="dark"] .stat { border-color: #35405a; }
+    body[data-theme="dark"] .results-top,
+    body[data-theme="dark"] .footer { border-color: #2a344b; }
+    body[data-theme="dark"] .file-name { color: #bdc8df; }
+    body[data-theme="dark"] .file-icon,
+    body[data-theme="dark"] .term-tag { color: #c2caff; background: #303b61; }
+    body[data-theme="dark"] .score { border-color: #285744; color: #8ce0b8; background: #19382f; }
+    body[data-theme="dark"] .result-snippet,
+    body[data-theme="dark"] .reader-text { color: #c0cbe0; }
+    body[data-theme="dark"] .correction-banner { border-color: #4b416b; color: #d3c7f7; background: #29233d; }
+    body[data-theme="dark"] .quick-label { color: #a4afc8; }
+    body[data-theme="dark"] .footer strong { color: #c1cbe0; }
+    body[data-theme="dark"] .document-viewer { background: #111827; }
+    body[data-theme="dark"] .reader-pdf { border-color: #35405a; background: #1b253b; }
+    body[data-theme="dark"] .back-to-search { border-color: #35405a; color: #d7def0; background: #1b253b; }
+    body[data-theme="dark"] .back-to-search:hover { border-color: #6478ea; color: #bdc7ff; }
+
     .document-viewer { position: fixed; inset: 0; z-index: 20; overflow-y: auto; background: #f4f6fb; }
     .document-viewer[hidden], .reader-content[hidden] { display: none; }
     .reader-toolbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 18px; min-height: 78px; padding: 12px max(24px, calc((100% - 1040px) / 2)); border-bottom: 1px solid #e5e8f0; background: rgba(255,255,255,.92); backdrop-filter: blur(14px); }
@@ -306,31 +391,97 @@
     .reader-pdf { width: 100%; height: calc(100vh - 185px); min-height: 520px; border: 1px solid #e1e5ef; border-radius: 14px; background: #e8ebf3; }
     .reader-error { padding: 30px; color: #b94a5a; text-align: center; }
 
+    @media (max-width: 800px) {
+      .hero { padding-top: 58px; }
+      .results-section { width: min(790px, 100%); }
+      .reader-toolbar { padding-right: 22px; padding-left: 22px; }
+    }
+
     @media (max-width: 620px) {
-      .page { width: min(100% - 28px, 1120px); }
-      .topbar { height: 73px; }
-      .brand-name { font-size: 12px; }
-      .local-badge { padding: 8px 10px; font-size: 9px; }
-      .hero { padding: 57px 0 27px; }
-      .hero-copy { font-size: 13px; }
-      .search-box { min-height: 62px; padding-left: 15px; gap: 9px; border-radius: 16px; }
+      .page { width: calc(100% - 30px); }
+      .topbar { height: 72px; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 39px; height: 39px; border-radius: 13px; font-size: 20px; }
+      .brand-name { font-size: clamp(12px, 3.5vw, 14px); letter-spacing: 0; }
+      .brand-subtitle { font-size: 8px; letter-spacing: .12em; }
+      .topbar-actions { gap: 6px; }
+      .appearance-button { width: 36px; min-height: 36px; padding: 0; }
+      .appearance-label { display: none; }
+      .local-badge { gap: 7px; padding: 8px 9px; font-size: 9px; letter-spacing: .035em; }
+      .live-dot { width: 6px; height: 6px; }
+      .hero { padding: 48px 0 25px; }
+      .eyebrow { gap: 6px; padding: 7px 10px; font-size: 8px; letter-spacing: .11em; }
+      h1 { margin-top: 20px; font-size: clamp(34px, 8.5vw, 49px); }
+      .hero-copy { max-width: 440px; font-size: 13px; line-height: 1.65; }
+      .search-area { margin-top: 25px; }
+      .search-box { min-height: 62px; padding: 8px 8px 8px 14px; gap: 9px; border-radius: 16px; }
+      .search-icon { width: 19px; height: 19px; }
       #query { font-size: 14px; }
-      .search-button { min-height: 44px; padding: 0 14px; font-size: 12px; }
+      .search-button { min-height: 44px; padding: 0 14px; border-radius: 12px; font-size: 12px; }
       .search-button svg { display: none; }
-      .stats { margin-top: 31px; }
-      .stat { min-width: 0; flex: 1; padding: 0 10px; }
+      .quick-row { gap: 7px; margin-top: 16px; }
+      .quick-label { flex-basis: 100%; text-align: center; }
+      .quick-chip { min-height: 34px; padding: 7px 10px; font-size: 10px; }
+      .stats { margin-top: 29px; }
+      .stat { min-width: 0; flex: 1; padding: 0 8px; }
       .stat-value { font-size: 17px; }
-      .stat-label { font-size: 8px; letter-spacing: .06em; }
-      .results-section { margin-bottom: 45px; }
-      .result-card { padding: 15px; }
-      .reader-toolbar { gap: 10px; min-height: 70px; padding: 9px 12px; }
-      .back-to-search { padding: 9px; font-size: 0; }
+      .stat-label { font-size: 8px; letter-spacing: .055em; }
+      .results-section { margin: 4px auto 42px; }
+      .results-top { align-items: center; gap: 8px; padding-top: 20px; }
+      .results-title { max-width: 65vw; overflow-wrap: anywhere; font-size: 19px; }
+      .result-count { font-size: 10px; }
+      .result-list { gap: 10px; padding-top: 11px; }
+      .result-card { padding: 15px; border-radius: 14px; }
+      .result-meta { align-items: flex-start; gap: 8px; }
+      .file-name { min-width: 0; font-size: 11px; }
+      .file-name-trigger { max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .file-icon { width: 24px; height: 24px; flex: 0 0 auto; }
+      .score { padding: 6px 7px; font-size: 9px; }
+      .result-snippet { font-size: 12px; line-height: 1.65; }
+      .matched-terms { gap: 5px; }
+      .term-tag { font-size: 9px; }
+      .open-document { min-height: 38px; margin-top: 10px; font-size: 11px; }
+      .reader-toolbar { gap: 10px; min-height: 68px; padding: 9px 12px; }
+      .back-to-search { min-width: 42px; min-height: 42px; justify-content: center; padding: 8px; font-size: 0; }
+      .back-to-search > span:first-child { font-size: 19px; }
       .back-to-search .back-label { display: none; }
-      .reader-title { max-width: 42vw; font-size: 13px; }
-      .reader-main { width: calc(100% - 20px); margin-top: 17px; }
-      .reader-paper { padding: 20px 16px; }
-      .reader-text { font-size: 12px; }
-      .reader-pdf { height: calc(100vh - 150px); min-height: 400px; }
+      .reader-heading { flex: 1 1 auto; }
+      .reader-title { max-width: 44vw; font-size: 12px; }
+      .reader-kicker { font-size: 8px; }
+      .open-pdf-tab { max-width: 110px; font-size: 9px; line-height: 1.4; text-align: right; }
+      .reader-main { width: calc(100% - 20px); margin: 15px auto 28px; }
+      .reader-paper { min-height: 300px; padding: 19px 15px; border-radius: 14px; }
+      .reader-text { font-size: 11px; line-height: 1.75; }
+      .reader-pdf { height: calc(100dvh - 148px); min-height: 350px; border-radius: 10px; }
+      .footer { padding: 18px 4px 24px; font-size: 10px; }
+    }
+
+    @media (max-width: 380px) {
+      .page { width: calc(100% - 22px); }
+      .brand { gap: 7px; }
+      .brand-mark { width: 35px; height: 35px; border-radius: 11px; font-size: 18px; }
+      .brand-name { font-size: 11px; }
+      .brand-subtitle { font-size: 7px; }
+      .appearance-button { width: 32px; min-height: 32px; }
+      .appearance-button svg { width: 14px; height: 14px; }
+      .local-badge { gap: 5px; padding: 7px 6px; font-size: 7px; }
+      .search-box { gap: 7px; padding-left: 11px; }
+      #query { font-size: 13px; }
+      .search-button { padding: 0 11px; }
+      .stat { padding: 0 5px; }
+      .stat-value { font-size: 15px; }
+      .stat-label { font-size: 7px; letter-spacing: .025em; }
+      .score { font-size: 8px; }
+      .file-name-trigger { max-width: 42vw; }
+    }
+
+    @media (max-height: 520px) and (orientation: landscape) {
+      .hero { padding-top: 28px; }
+      .reader-pdf { height: calc(100dvh - 125px); min-height: 250px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -338,13 +489,21 @@
   <div class="page">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">MT</div>
+        <div class="brand-mark">V</div>
         <div>
-          <div class="brand-name">MT TECH SEARCH ENGINE</div>
-          <div class="brand-subtitle">KNOWLEDGE, WITHIN REACH</div>
+          <div class="brand-name">Veloce Search Engine</div>
+          <div class="brand-subtitle">FAST, LOCAL, AND PRIVATE</div>
         </div>
       </div>
-      <div class="local-badge"><span class="live-dot"></span> LOCAL &amp; PRIVATE</div>
+      <div class="topbar-actions">
+        <button class="appearance-button" id="appearance-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch appearance">
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path id="appearance-icon" d="M17 12.1A7.2 7.2 0 0 1 7.9 3a7.3 7.3 0 1 0 9.1 9.1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="appearance-label">Theme</span>
+        </button>
+        <div class="local-badge"><span class="live-dot"></span> LOCAL &amp; PRIVATE</div>
+      </div>
     </header>
 
     <main>
@@ -399,7 +558,7 @@
       <div class="error-message" id="error-message" role="alert"></div>
     </main>
 
-    <footer class="footer">Built for curious minds · <strong>MT TECH SEARCH ENGINE</strong></footer>
+    <footer class="footer">Fast answers, from your own library · <strong>Veloce Search Engine</strong></footer>
   </div>
 
   <section class="document-viewer" id="document-viewer" aria-label="Document reader" hidden>
@@ -438,6 +597,8 @@
     const pdfReader = document.querySelector("#pdf-reader");
     const openPdfTab = document.querySelector("#open-pdf-tab");
     const readerError = document.querySelector("#reader-error");
+    const appearanceToggle = document.querySelector("#appearance-toggle");
+    const appearanceIcon = document.querySelector("#appearance-icon");
     let suggestionTimer;
     let suggestionRequest = 0;
 
@@ -606,6 +767,22 @@
       pdfReader.src = "about:blank";
       input.focus({ preventScroll: true });
     }
+
+    appearanceToggle.addEventListener("click", () => {
+      const dark = document.body.dataset.theme !== "dark";
+      document.body.dataset.theme = dark ? "dark" : "light";
+      appearanceToggle.setAttribute("aria-pressed", String(dark));
+      appearanceToggle.setAttribute(
+        "aria-label",
+        dark ? "Switch to light mode" : "Switch to dark mode"
+      );
+      appearanceIcon.setAttribute(
+        "d",
+        dark
+          ? "M10 2.5v2m0 11v2m7.5-7.5h-2m-11 0h-2m12.3-5.3-1.4 1.4m-7.8 7.8-1.4 1.4m10.6 0-1.4-1.4m-7.8-7.8L5.2 4.7M14.2 10a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 0 1 8.4 0Z"
+          : "M17 12.1A7.2 7.2 0 0 1 7.9 3a7.3 7.3 0 1 0 9.1 9.1Z"
+      );
+    });
 
     async function search(query) {
       const cleaned = query.trim();

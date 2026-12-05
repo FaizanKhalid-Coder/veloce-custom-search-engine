@@ -104,7 +104,7 @@ def main():
     )
 
     while True:
-        print("\n" + Console.BOLD + "CUSTOM SEARCH ENGINE" + Console.RESET)
+        print("\n" + Console.BOLD + "VELOCE SEARCH ENGINE" + Console.RESET)
         print("1. Search")
         print("2. Autocomplete")
         print("3. Exit")
