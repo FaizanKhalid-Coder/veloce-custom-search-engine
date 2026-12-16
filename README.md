@@ -32,6 +32,25 @@ document** on a result to read a TXT file or open its PDF, then use **Back to
 search** to return without losing the results. The server listens on localhost
 only.
 
+## Deploy to Vercel
+
+The project includes a FastAPI entry point in `app.py` and a `vercel.json`
+configuration. From the project folder, deploy with:
+
+```powershell
+vercel --prod
+```
+
+If prompted, sign in and link the existing Vercel project. The CLI prints the
+deployed URL when the build completes. Vercel installs dependencies from
+`requirements.txt`; the TXT and PDF sample files are bundled with the function.
+Vercel deployment indexes PDFs with selectable text; scanned-PDF OCR remains
+available when running locally with Tesseract. Use `python web_app.py` for
+local browsing; `vercel dev` can fail on some Windows CLI versions because of
+Windows path escaping. The deployed search site and its bundled documents are
+publicly reachable, so do not place private documents in `data/` before
+deployment.
+
 The program indexes `.txt` and `.pdf` files in `data/` at startup. It extracts
 embedded PDF text first, then uses OCR on pages without selectable text.
 Scanned-page OCR takes longer and its accuracy depends on image quality.

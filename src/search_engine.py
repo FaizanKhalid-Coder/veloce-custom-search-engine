@@ -324,8 +324,9 @@ class SpellChecker:
 
 
 class SearchEngine:
-    def __init__(self, data_directory):
+    def __init__(self, data_directory, enable_ocr=True):
         self.data_directory = data_directory
+        self.enable_ocr = enable_ocr
         self.index = InvertedIndex()
         self.trie = Trie()
         self.documents = []
@@ -350,7 +351,7 @@ class SearchEngine:
                 page_text = []
                 for page_number, page in enumerate(reader.pages):
                     extracted = page.extract_text() or ""
-                    if not extracted.strip():
+                    if not extracted.strip() and self.enable_ocr:
                         extracted = self._ocr_pdf_page(path, page_number)
                     page_text.append(extracted)
                 text = "\n".join(page_text)
